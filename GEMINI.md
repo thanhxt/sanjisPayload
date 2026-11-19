@@ -9,7 +9,7 @@ Sanji's Kitchen is a modern, responsive restaurant website built with **Next.js 
 ### Key Technologies
 
 - **Framework:** Next.js 16 (App Router)
-- **CMS:** PayloadCMS 3.84.1
+- **CMS:** PayloadCMS 3.94.0
 - **Database:** MongoDB (via Mongoose adapter)
 - **Styling:** Tailwind CSS v4, shadcn/ui
 - **E-commerce:** Stripe (Payment Intents & Webhooks)
