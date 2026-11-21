@@ -13,7 +13,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     clearMocks: true,
-    include: ['src/tests/**/*.test.ts'],
+    include: ['src/tests/**/*.test.{ts,tsx}'],
     css: false,
   },
   resolve: {
