@@ -6,6 +6,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useEffect, useState, useContext } from "react"
 import { MenuContext, type MenuContextType } from "./contexts/menu-context"
 import { useLanguage } from "./contexts/language-context"
+import { NEW_YEAR_PATH, newYearEve } from "@/lib/seasonal/new-year"
 
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false)
@@ -63,6 +64,7 @@ export default function Navbar() {
                         <li><Link href="/" className="relative font-light block py-2 px-3 text-white/90 transition-colors hover:text-yellow-300 after:absolute after:bottom-1 after:left-3 after:h-px after:w-0 after:bg-yellow-300 after:transition-all after:duration-300 hover:after:w-[calc(100%-1.5rem)]">{language === "de" ? "Startseite" : "Home"}</Link></li>
                         <li><Link href="/about" className="relative font-light block py-2 px-3 text-white/90 transition-colors hover:text-yellow-300 after:absolute after:bottom-1 after:left-3 after:h-px after:w-0 after:bg-yellow-300 after:transition-all after:duration-300 hover:after:w-[calc(100%-1.5rem)]">{language === "de" ? "Über uns" : "About"}</Link></li>
                         <li><Link href="/speisekarte" className="relative font-light block py-2 px-3 text-white/90 transition-colors hover:text-yellow-300 after:absolute after:bottom-1 after:left-3 after:h-px after:w-0 after:bg-yellow-300 after:transition-all after:duration-300 hover:after:w-[calc(100%-1.5rem)]">{language === "de" ? "Speisekarte" : "Menu"}</Link></li>
+                        <li><Link href={NEW_YEAR_PATH} className="relative font-light block py-2 px-3 text-white/90 transition-colors hover:text-yellow-300 after:absolute after:bottom-1 after:left-3 after:h-px after:w-0 after:bg-yellow-300 after:transition-all after:duration-300 hover:after:w-[calc(100%-1.5rem)]">{newYearEve.navLabel[language]}</Link></li>
                         <li><Link href="/reservierung" className="relative font-light block py-2 px-3 text-white/90 transition-colors hover:text-yellow-300 after:absolute after:bottom-1 after:left-3 after:h-px after:w-0 after:bg-yellow-300 after:transition-all after:duration-300 hover:after:w-[calc(100%-1.5rem)]">{language === "de" ? "Reservierung" : "Reservations"}</Link></li>
                         <li><Link href="/voucher" className="relative font-light block py-2 px-3 text-white/90 transition-colors hover:text-yellow-300 after:absolute after:bottom-1 after:left-3 after:h-px after:w-0 after:bg-yellow-300 after:transition-all after:duration-300 hover:after:w-[calc(100%-1.5rem)]">{language === "de" ? "Gutschein" : "Voucher"}</Link></li>
                         <li><Link href="/kontakt" className="relative font-light block py-2 px-3 text-white/90 transition-colors hover:text-yellow-300 after:absolute after:bottom-1 after:left-3 after:h-px after:w-0 after:bg-yellow-300 after:transition-all after:duration-300 hover:after:w-[calc(100%-1.5rem)]">{language === "de" ? "Kontakt" : "Contact"}</Link></li>
@@ -115,6 +117,7 @@ export default function Navbar() {
                             <li><Link href="/" onClick={() => setMenuOpen(false)} className="hover:text-yellow-300 transition-colors font-light">{language === "de" ? "Startseite" : "Home"}</Link></li>
                             <li><Link href="/about" onClick={() => setMenuOpen(false)} className="hover:text-yellow-300 transition-colors font-light">{language === "de" ? "Über uns" : "About Us"}</Link></li>
                             <li><Link href="/speisekarte" onClick={() => setMenuOpen(false)} className="hover:text-yellow-300 transition-colors font-light">{language === "de" ? "Speisekarte" : "Menu"}</Link></li>
+                            <li><Link href={NEW_YEAR_PATH} onClick={() => setMenuOpen(false)} className="hover:text-yellow-300 transition-colors font-light">{newYearEve.navLabel[language]}</Link></li>
                             <li><Link href="/reservierung" onClick={() => setMenuOpen(false)} className="hover:text-yellow-300 transition-colors font-light">{language === "de" ? "Reservierung" : "Reservations"}</Link></li>
                             <li><Link href="/voucher" onClick={() => setMenuOpen(false)} className="hover:text-yellow-300 transition-colors font-light">{language === "de" ? "Gutschein" : "Voucher"}</Link></li>
                             <li><Link href="/kontakt" onClick={() => setMenuOpen(false)} className="hover:text-yellow-300 transition-colors font-light">{language === "de" ? "Kontakt" : "Contact"}</Link></li>

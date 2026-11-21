@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '', priority: 1.0, changeFrequency: 'weekly' as const },
     { path: 'about', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: 'speisekarte', priority: 0.9, changeFrequency: 'weekly' as const },
+    { path: 'newyear', priority: 0.7, changeFrequency: 'weekly' as const },
     { path: 'reservierung', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: 'voucher', priority: 0.6, changeFrequency: 'monthly' as const },
     { path: 'kontakt', priority: 0.6, changeFrequency: 'yearly' as const },

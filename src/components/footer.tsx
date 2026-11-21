@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useLanguage } from './contexts/language-context';
 import { useEffect, useState } from 'react';
 import { openingTimes } from '@/type/openingType';
+import { NEW_YEAR_PATH, newYearEve } from '@/lib/seasonal/new-year';
 
 export default function Footer() {
   const { language } = useLanguage();
@@ -68,6 +69,11 @@ export default function Footer() {
               <li>
                 <Link href="/speisekarte" className="hover:text-yellow-400 hover:underline">
                   {t.menu[language]}
+                </Link>
+              </li>
+              <li>
+                <Link href={NEW_YEAR_PATH} className="hover:text-yellow-400 hover:underline">
+                  {newYearEve.navLabel[language]}
                 </Link>
               </li>
               <li>
