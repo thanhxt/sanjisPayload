@@ -9,7 +9,7 @@ import { LanguageProvider } from "@/components/contexts/language-context";
 import { MenuContextProvider } from "@/components/contexts/menu-context";
 import SeasonalPopups from "@/components/newYear/seasonalPopups";
 import "@/lib/init-cleanup";
-import Script from "next/script";
+import UmamiAnalytics from "@/components/analytics/umami-analytics";
 
 
 
@@ -115,11 +115,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd) }}
         />
-        <Script
-          src="https://umami.sanjiskitchen.de/script.js"
-          data-website-id="d6fc4869-fc14-4e60-8d83-054916944289"
-          strategy="afterInteractive"
-        />
+        <UmamiAnalytics />
         <LanguageProvider>
           <MenuContextProvider>
             <Navbar />

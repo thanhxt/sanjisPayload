@@ -35,13 +35,13 @@ export default function Maps() {
 
                     <div className="flex flex-col sm:flex-row gap-4 w-full">
                         <Button variant="outline" className="w-full sm:w-auto text-base py-6 px-6 border-white/30 bg-white/5 hover:bg-white/20 hover:border-white/50 text-white transition-all duration-300 rounded-xl group">
-                            <Link href="https://maps.app.goo.gl/dq8grbU2DrHrB4gw7" target="_blank" className="flex items-center gap-2">
+                            <Link href="https://maps.app.goo.gl/dq8grbU2DrHrB4gw7" target="_blank" data-analytics-label="parking-ostbahnhof" className="flex items-center gap-2">
                                 <MapPin className="w-5 h-5 text-yellow-400 group-hover:scale-110 transition-transform" />
                                 <span>{language === "de" ? "Parkhaus Ostbahnhof (500m)" : "Ostbahnhof Parking (500m)"}</span>
                             </Link>
                         </Button>
                         <Button variant="outline" className="w-full sm:w-auto text-base py-6 px-6 border-white/30 bg-white/5 hover:bg-white/20 hover:border-white/50 text-white transition-all duration-300 rounded-xl group">
-                            <Link href="https://maps.app.goo.gl/g7ZxdfDtyF71aUno9" target="_blank" className="flex items-center gap-2">
+                            <Link href="https://maps.app.goo.gl/g7ZxdfDtyF71aUno9" target="_blank" data-analytics-label="parking-hilton" className="flex items-center gap-2">
                                 <MapPin className="w-5 h-5 text-yellow-400 group-hover:scale-110 transition-transform" />
                                 <span>{language === "de" ? "Hilton Hotel (450m)" : "Hilton Hotel (450m)"}</span>
                             </Link>

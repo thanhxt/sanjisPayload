@@ -14,6 +14,7 @@ import {
 } from '@/lib/seasonal/holiday-hours'
 import { getSessionStorage } from '@/lib/seasonal/session-flags'
 import { NEW_YEAR_PATH, type Language } from '@/lib/seasonal/new-year'
+import { AnalyticsEvent, trackEvent } from '@/lib/analytics'
 
 /** Presentational card; exported separately so it can be rendered per language in tests. */
 export function HolidayHoursCard({
@@ -24,6 +25,10 @@ export function HolidayHoursCard({
   onDismiss: () => void
 }) {
   const lastIndex = holidayHours.days.length - 1
+  const dismissVia = (via: 'close' | 'new-year-link') => () => {
+    trackEvent(AnalyticsEvent.holidayNoticeDismissed, { via })
+    onDismiss()
+  }
 
   return (
     <div className="fixed top-24 left-4 z-[45] w-[calc(100%-2rem)] max-w-sm animate-in slide-in-from-top-5 fade-in duration-500">
@@ -54,7 +59,7 @@ export function HolidayHoursCard({
             <p className="text-xs text-[#C5A059]/80 italic">{holidayHours.greeting[language]}</p>
             <Link
               href={NEW_YEAR_PATH}
-              onClick={onDismiss}
+              onClick={dismissVia('new-year-link')}
               className="inline-block text-xs text-[#C5A059] underline-offset-4 hover:underline"
             >
               {holidayHours.newYearLink[language]} →
@@ -63,7 +68,7 @@ export function HolidayHoursCard({
         </AlertDescription>
         <button
           type="button"
-          onClick={onDismiss}
+          onClick={dismissVia('close')}
           className="absolute top-2 right-2 p-1.5 rounded-full hover:bg-white/10 transition-colors text-gray-400 hover:text-white"
           aria-label={holidayHours.close[language]}
         >
@@ -99,14 +104,20 @@ export function useHolidayHoursNotice({ autoOpen = true }: { autoOpen?: boolean 
       return
     }
     if (!autoOpen) return
-    const timer = setTimeout(() => setIsOpen(true), holidayHours.showDelayMs)
+    const timer = setTimeout(() => {
+      setIsOpen(true)
+      trackEvent(AnalyticsEvent.holidayNoticeShown, { trigger: 'auto' })
+    }, holidayHours.showDelayMs)
     return () => clearTimeout(timer)
   }, [autoOpen])
 
   return {
     isOpen,
     isTriggerVisible: isCollapsed && !isOpen,
-    open: () => setIsOpen(true),
+    open: () => {
+      setIsOpen(true)
+      trackEvent(AnalyticsEvent.holidayNoticeShown, { trigger: 'reopen' })
+    },
     dismiss: () => {
       setIsOpen(false)
       setIsCollapsed(true)

@@ -5,6 +5,7 @@ import BlurredBackdrop from './blurred-backdrop';
 import { useLanguage } from './contexts/language-context';
 import { useCookieConsent, showConsentPreferences } from '@/hooks/useCookieConsent';
 import { Button } from './ui/button';
+import { AnalyticsEvent, trackEvent } from '@/lib/analytics';
 import { MapPin, Phone, Mail, Clock, Users } from 'lucide-react';
 import { openingTimes } from '@/type/openingType';
 
@@ -85,7 +86,10 @@ export default function Reservations() {
                                         : "To make a reservation, please accept functional cookies."}
                                 </p>
                                 <Button
-                                    onClick={showConsentPreferences}
+                                    onClick={() => {
+                                        trackEvent(AnalyticsEvent.reservationCookieSettings)
+                                        showConsentPreferences()
+                                    }}
                                     variant="outline"
                                     className="text-white border-white/30 bg-white/5 hover:bg-white/20 hover:border-white/50 transition-all duration-300 px-8 py-6 text-lg font-light tracking-wide rounded-full"
                                 >

@@ -264,7 +264,7 @@ export default function Contact() {
                             <Link href="https://www.instagram.com/sanjis.kitchen/" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-400 transition">
                                 <Instagram className="w-8 h-8" />
                             </Link>
-                            <Link href="https://maps.app.goo.gl/aydeaQ5jkak2mUz78" target="_blank" rel="noopener noreferrer" className="hover:text-yellow-400 transition">
+                            <Link href="https://maps.app.goo.gl/aydeaQ5jkak2mUz78" target="_blank" data-analytics-label="restaurant" rel="noopener noreferrer" className="hover:text-yellow-400 transition">
                                 <MapPin className="w-8 h-8" />
                             </Link>
                         </div>

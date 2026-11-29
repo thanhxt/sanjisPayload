@@ -14,6 +14,7 @@ import {
   wasNewYearPopupSeen,
 } from '@/lib/seasonal/new-year-popup'
 import { getSessionStorage } from '@/lib/seasonal/session-flags'
+import { AnalyticsEvent, trackEvent } from '@/lib/analytics'
 
 const buttonClassName =
   'group relative inline-flex w-full items-center justify-center overflow-hidden rounded-sm border border-[#C5A059] px-4 py-3 text-[#C5A059] transition-colors duration-300 ease-out hover:text-black cursor-pointer'
@@ -33,11 +34,22 @@ export function NewYearPopupDialog({ language, onClose }: { language: Language; 
   useEffect(() => {
     closeButtonRef.current?.focus()
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onCloseRef.current()
+      if (event.key !== 'Escape') return
+      trackEvent(AnalyticsEvent.newYearPopupDismissed, { via: 'escape' })
+      onCloseRef.current()
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [])
+
+  const dismissVia = (via: 'close' | 'backdrop') => () => {
+    trackEvent(AnalyticsEvent.newYearPopupDismissed, { via })
+    onClose()
+  }
+  const followCta = (target: 'menu' | 'reserve') => () => {
+    trackEvent(AnalyticsEvent.newYearPopupCta, { target })
+    onClose()
+  }
 
   const reservationUrl = newYearEve.reservationUrl[language]
   const reserveLabel = (
@@ -57,7 +69,7 @@ export function NewYearPopupDialog({ language, onClose }: { language: Language; 
       <div
         data-testid="newyear-popup-backdrop"
         aria-hidden="true"
-        onClick={onClose}
+        onClick={dismissVia('backdrop')}
         className="absolute inset-0 bg-black/90 backdrop-blur-sm animate-in fade-in duration-500"
       />
 
@@ -69,7 +81,7 @@ export function NewYearPopupDialog({ language, onClose }: { language: Language; 
         <button
           ref={closeButtonRef}
           type="button"
-          onClick={onClose}
+          onClick={dismissVia('close')}
           aria-label={newYearPopup.close[language]}
           className="absolute right-2 top-2 z-20 rounded-full bg-black/40 p-2 text-white/80 backdrop-blur-sm transition-colors hover:bg-black/70 hover:text-white"
         >
@@ -88,7 +100,7 @@ export function NewYearPopupDialog({ language, onClose }: { language: Language; 
 
         <div className="border-t border-[#2a2a2a] bg-[#0f0f0f] px-6 py-6 text-center">
           <div className="flex w-full flex-col gap-3 sm:flex-row">
-            <Link href={NEW_YEAR_PATH} onClick={onClose} className={buttonClassName}>
+            <Link href={NEW_YEAR_PATH} onClick={followCta('menu')} className={buttonClassName}>
               <span className={buttonFillClassName} />
               <span className={buttonTextClassName}>{newYearPopup.menuButton[language]}</span>
             </Link>
@@ -98,13 +110,13 @@ export function NewYearPopupDialog({ language, onClose }: { language: Language; 
                 href={reservationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={onClose}
+                onClick={followCta('reserve')}
                 className={buttonClassName}
               >
                 {reserveLabel}
               </a>
             ) : (
-              <Link href={reservationUrl} onClick={onClose} className={buttonClassName}>
+              <Link href={reservationUrl} onClick={followCta('reserve')} className={buttonClassName}>
                 {reserveLabel}
               </Link>
             )}
@@ -112,7 +124,7 @@ export function NewYearPopupDialog({ language, onClose }: { language: Language; 
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={dismissVia('close')}
             className="mt-5 text-[10px] uppercase tracking-widest text-gray-500 transition-colors hover:text-gray-300"
           >
             {newYearPopup.close[language]}
@@ -167,6 +179,7 @@ export function useNewYearPopup(pathname: string | null) {
         setPhase('collapsed')
       } else {
         setPhase('open')
+        trackEvent(AnalyticsEvent.newYearPopupShown, { trigger: 'auto' })
       }
     }, newYearPopup.showDelayMs)
     return () => clearTimeout(timer)
@@ -176,7 +189,10 @@ export function useNewYearPopup(pathname: string | null) {
     isOpen: phase === 'open',
     isSettled: phase === 'collapsed' || phase === 'off',
     isTriggerVisible: phase === 'collapsed' && !isNewYearPage(pathname),
-    open: () => setPhase('open'),
+    open: () => {
+      setPhase('open')
+      trackEvent(AnalyticsEvent.newYearPopupShown, { trigger: 'reopen' })
+    },
     close: () => {
       setPhase('collapsed')
       rememberNewYearPopupSeen(getSessionStorage())
