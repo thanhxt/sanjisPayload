@@ -1,7 +1,7 @@
 'use client';
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "./ui/button";
+import BlurredBackdrop from "./blurred-backdrop";
 import { useLanguage } from "./contexts/language-context";
 import { useCookieConsent, showConsentPreferences } from "@/hooks/useCookieConsent";
 import { MapPin } from "lucide-react";
@@ -12,19 +12,7 @@ export default function Maps() {
 
     return (
         <div className="relative bg-[#020002] text-white py-24 overflow-hidden min-h-[60vh] flex items-center">
-            {/* Blurred Background Image */}
-            <div className="absolute inset-0 z-0">
-                <Image
-                    src="/Sanjis_Julio-34.jpg"
-                    alt="Background"
-                    width={1920}
-                    height={1080}
-                    quality={75}
-                    priority
-                    className="object-cover blur-sm opacity-40 scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/90" />
-            </div>
+            <BlurredBackdrop />
 
             {/* Content Layout */}
             <div className="container mx-auto relative z-10 flex flex-col lg:flex-row items-center gap-12 px-4">
