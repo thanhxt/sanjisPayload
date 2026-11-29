@@ -1,7 +1,7 @@
 import { CookieConsentConfig } from 'vanilla-cookieconsent';
 import { ANALYTICS_CONSENT_CATEGORY } from '@/lib/analytics';
 
-export const POLICY_VERSION = 'v1.0';
+export const POLICY_VERSION = 'v2.0';
 
 export const cookieConsentConfig: CookieConsentConfig = {
   // Bump when a new purpose is added, so returning visitors are asked again.

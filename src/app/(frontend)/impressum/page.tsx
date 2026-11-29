@@ -1,14 +1,17 @@
 import Impressum from "@/components/impressum";
 
+const title = "Impressum | Sanji's – Steak, Grill & Bar München";
+const description = "Impressum von Sanji's – Anbieterkennzeichnung gemäß § 5 DDG, Kontakt und Verbraucherstreitbeilegung.";
+
 export const metadata = {
-  title: "Impressum | Sanji's – Steak, Grill & Bar München",
-  description: "Impressum von Sanji's – Angaben gemäß § 5 TMG, Kontakt, Umsatzsteuer-ID, EU-Streitschlichtung, Verbraucherstreitbeilegung.",
+  title,
+  description,
   alternates: {
     canonical: "https://sanjiskitchen.de/impressum",
   },
   openGraph: {
-    title: "Impressum | Sanji's – Steak, Grill & Bar München",
-    description: "Impressum von Sanji's – Angaben gemäß § 5 TMG, Kontakt, Umsatzsteuer-ID, EU-Streitschlichtung, Verbraucherstreitbeilegung.",
+    title,
+    description,
     url: "https://sanjiskitchen.de/impressum",
   },
 };
