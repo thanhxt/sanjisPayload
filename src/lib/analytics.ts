@@ -81,40 +81,28 @@ export function flushQueuedEvents(): void {
   for (const [name, data] of queuedEvents.splice(0)) send(umami, name, data)
 }
 
-export const PURCHASE_TRACKED_KEY_PREFIX = 'umami-purchase-tracked:'
-
-type PurchaseStorage = Pick<Storage, 'getItem' | 'setItem'>
-
-function browserLocalStorage(): PurchaseStorage | null {
-  try {
-    return typeof window === 'undefined' ? null : window.localStorage
-  } catch {
-    return null
-  }
-}
+const trackedPurchases = new Set<string>()
 
 /**
- * Track a completed voucher purchase for Umami's Revenue report, once per
- * order: reloading /return or opening it again later doesn't count twice.
- * `orderRef` is only used as the local "already tracked" key and is never sent.
+ * Track a completed voucher purchase for Umami's Revenue report. The /return
+ * page only renders this for a newly created order, so reloads don't count
+ * twice; the in-memory guard covers effects that run twice on one page.
+ * Nothing is stored on the visitor's device (§ 25 TDDDG), and `orderRef` is
+ * never sent.
  */
-export function trackVoucherPurchase(
-  { orderRef, amount, currency }: { orderRef: string; amount: number; currency: string },
-  storage: PurchaseStorage | null = browserLocalStorage(),
-): void {
+export function trackVoucherPurchase({
+  orderRef,
+  amount,
+  currency,
+}: {
+  orderRef: string
+  amount: number
+  currency: string
+}): void {
   if (!orderRef || !Number.isFinite(amount) || amount <= 0) return
-  const key = `${PURCHASE_TRACKED_KEY_PREFIX}${orderRef}`
-  try {
-    if (storage?.getItem(key)) return
-  } catch {
-    // Storage blocked: track anyway; a reload may count twice, which is rare.
-  }
+  if (trackedPurchases.has(orderRef)) return
+  trackedPurchases.add(orderRef)
   trackEvent(AnalyticsEvent.voucherPurchase, { revenue: amount, currency: currency.toUpperCase() })
-  try {
-    storage?.setItem(key, '1')
-  } catch {
-    // See above.
-  }
 }
 
 /** Remove sensitive query parameters from an absolute or relative URL; anything else is returned unchanged. */

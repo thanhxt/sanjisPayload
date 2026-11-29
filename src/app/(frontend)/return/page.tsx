@@ -53,6 +53,10 @@ export default async function Return({ searchParams }: { searchParams: Promise<{
       const customerName = customer_details?.name || undefined
       const customerPhone = customer_details?.phone || undefined
       
+      // Only a newly created order counts as a purchase in analytics; reloading
+      // this page finds the existing order, so revenue is never counted twice.
+      let isNewOrder = false
+
       // Create order in database
       try {
         const orderItems = line_items?.data?.map(item => ({
@@ -86,6 +90,7 @@ export default async function Return({ searchParams }: { searchParams: Promise<{
           console.error('Failed to create order in database')
         } else {
           const result = await response.json()
+          isNewOrder = !result.isDuplicate
           if (result.isDuplicate) {
             console.log('Order already exists in database:', result.orderId)
           } else {
@@ -171,11 +176,13 @@ export default async function Return({ searchParams }: { searchParams: Promise<{
       
       return (
         <div className="min-h-screen bg-black text-white py-20">
-          <TrackVoucherPurchase
-            orderRef={session_id.slice(-8)}
-            amount={(amount_total || 0) / 100}
-            currency={currency?.toUpperCase() || 'EUR'}
-          />
+          {isNewOrder && (
+            <TrackVoucherPurchase
+              orderRef={session_id.slice(-8)}
+              amount={(amount_total || 0) / 100}
+              currency={currency?.toUpperCase() || 'EUR'}
+            />
+          )}
           {/* Background with subtle pattern */}
           <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black opacity-90"></div>
           

@@ -176,15 +176,17 @@ describe('trackLinkClick', () => {
 describe('trackVoucherPurchase', () => {
   beforeEach(() => {
     window.umami = { track: vi.fn() }
+    sessionStorage.clear()
   })
 
-  it('sends revenue and currency only, once per order', () => {
+  it('sends revenue and currency only, once per order, without storing anything on the device', () => {
     analytics.trackVoucherPurchase({ orderRef: 'abcd1234', amount: 75, currency: 'eur' })
     analytics.trackVoucherPurchase({ orderRef: 'abcd1234', amount: 75, currency: 'eur' })
 
     expect(window.umami?.track).toHaveBeenCalledTimes(1)
     expect(window.umami?.track).toHaveBeenCalledWith('voucher-purchase', { revenue: 75, currency: 'EUR' })
-    expect(localStorage.getItem(`${analytics.PURCHASE_TRACKED_KEY_PREFIX}abcd1234`)).toBe('1')
+    expect(localStorage.length).toBe(0)
+    expect(sessionStorage.length).toBe(0)
   })
 
   it('tracks a second, different order', () => {
@@ -198,21 +200,5 @@ describe('trackVoucherPurchase', () => {
     analytics.trackVoucherPurchase({ orderRef: 'abcd1234', amount, currency: 'EUR' })
 
     expect(window.umami?.track).not.toHaveBeenCalled()
-  })
-
-  it('still tracks when storage throws', () => {
-    const blocked = {
-      getItem: () => {
-        throw new Error('blocked')
-      },
-      setItem: () => {
-        throw new Error('blocked')
-      },
-    }
-
-    expect(() =>
-      analytics.trackVoucherPurchase({ orderRef: 'abcd1234', amount: 30, currency: 'EUR' }, blocked),
-    ).not.toThrow()
-    expect(window.umami?.track).toHaveBeenCalledWith('voucher-purchase', { revenue: 30, currency: 'EUR' })
   })
 })
