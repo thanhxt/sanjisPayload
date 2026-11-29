@@ -8,6 +8,8 @@ beforeEach(async () => {
   // Fresh module per test, so the queue of not-yet-sent events starts empty.
   vi.resetModules()
   analytics = await import('@/lib/analytics')
+  // Most tests are about what happens once the visitor has consented.
+  analytics.setAnalyticsConsent('granted')
   delete window.umami
   localStorage.clear()
 })
@@ -71,6 +73,56 @@ describe('trackEvent', () => {
     }
 
     expect(() => analytics.trackEvent(analytics.AnalyticsEvent.phoneClick)).not.toThrow()
+  })
+})
+
+describe('consent', () => {
+  it('starts as pending: holds events back without sending, even when the tracker is there', () => {
+    vi.resetModules()
+    return import('@/lib/analytics').then((fresh) => {
+      const track = vi.fn()
+      window.umami = { track }
+
+      expect(fresh.getAnalyticsConsent()).toBe('pending')
+      fresh.trackEvent(fresh.AnalyticsEvent.voucherPurchase, { revenue: 50, currency: 'EUR' })
+      fresh.flushQueuedEvents()
+      expect(track).not.toHaveBeenCalled()
+
+      fresh.setAnalyticsConsent('granted')
+      fresh.flushQueuedEvents()
+      expect(track).toHaveBeenCalledWith('voucher-purchase', { revenue: 50, currency: 'EUR' })
+    })
+  })
+
+  it('drops held-back events when consent is denied, so they are never sent after a later yes', () => {
+    analytics.setAnalyticsConsent('pending')
+    analytics.trackEvent(analytics.AnalyticsEvent.phoneClick)
+
+    analytics.setAnalyticsConsent('denied')
+    analytics.setAnalyticsConsent('granted')
+    const track = vi.fn()
+    window.umami = { track }
+    analytics.flushQueuedEvents()
+    analytics.trackEvent(analytics.AnalyticsEvent.languageSwitch, { language: 'en' })
+
+    expect(track.mock.calls).toEqual([['language-switch', { language: 'en' }]])
+  })
+
+  it('sends nothing while consent is denied, even with the tracker loaded', () => {
+    const track = vi.fn()
+    window.umami = { track }
+    analytics.setAnalyticsConsent('denied')
+
+    analytics.trackEvent(analytics.AnalyticsEvent.phoneClick)
+    analytics.flushQueuedEvents()
+
+    expect(track).not.toHaveBeenCalled()
+  })
+
+  it.each(['pending', 'denied'] as const)('makes the tracker drop every payload while consent is %s', (state) => {
+    analytics.setAnalyticsConsent(state)
+
+    expect(analytics.umamiBeforeSend('event', { url: 'https://sanjiskitchen.de/' })).toBeNull()
   })
 })
 

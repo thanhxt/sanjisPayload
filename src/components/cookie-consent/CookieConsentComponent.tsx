@@ -65,6 +65,10 @@ export default function CookieConsentComponent() {
                 window.dispatchEvent(new Event('cookie_consent_updated'));
                 logConsent();
             },
+        }).then(() => {
+            // Also report once the banner has started without a stored choice,
+            // so analytics knows it has no consent (and drops what it held back).
+            window.dispatchEvent(new Event('cookie_consent_updated'));
         });
     }, [getConsentId, logConsent]);
 
