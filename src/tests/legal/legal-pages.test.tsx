@@ -70,6 +70,20 @@ describe('Impressum', () => {
     expect(operator.vatId === '' || /^DE\d{9}$/.test(operator.vatId)).toBe(true)
   })
 
+  it('shows the Wirtschafts-IdNr once it is configured', () => {
+    const withBusinessId = (language: Language) =>
+      textOf(renderToStaticMarkup(<ImpressumContent language={language} vatId="" businessId="DE123456789-00001" />))
+
+    expect(textOf(render('de', ''))).not.toContain('Wirtschafts-Identifikationsnummer')
+    expect(withBusinessId('de')).toContain('Wirtschafts-Identifikationsnummer gemäß § 139c Abgabenordnung: DE123456789-00001')
+    expect(withBusinessId('de')).not.toContain('Umsatzsteuer')
+    expect(withBusinessId('en')).toContain('DE123456789-00001')
+  })
+
+  it('only accepts a Wirtschafts-IdNr in the official format', () => {
+    expect(operator.businessId === '' || /^DE\d{9}-\d{5}$/.test(operator.businessId)).toBe(true)
+  })
+
   it('links to the privacy policy', () => {
     expect(render('de')).toContain('href="/datenschutz"')
   })
@@ -125,11 +139,29 @@ describe('Datenschutzerklärung', () => {
     expect(text).toMatch(/Cookie-Symbol unten links|cookie icon at the bottom left/)
   })
 
-  it('describes the hashed IP in the consent log without calling it anonymous', () => {
-    const text = textOf(render('de'))
+  it.each(languages)('never calls hashed (pseudonymous) data anonymous (%s)', (language) => {
+    const text = textOf(render(language))
 
     expect(text).toContain('SHA-256')
-    expect(text).not.toMatch(/anonymisiert/i)
+    expect(text).toMatch(/pseudonymisiert|pseudonymised/)
+    // We hold the salt for the consent-log IP hash and Umami's visit hash.
+    expect(text).not.toMatch(/anonym/i)
+  })
+
+  it.each(languages)('describes what the Umami tracker really collects and reads (%s)', (language) => {
+    const text = textOf(render(language))
+
+    expect(text).toContain('Core Web Vitals') // data-performance
+    expect(text).toMatch(/Land, Region und Stadt|country, region and city/)
+    expect(text).toContain('umami.disabled') // read by the tracker script
+    expect(text).toMatch(/mit Betrag und Währung|with amount and currency/) // voucher-purchase revenue event
+  })
+
+  it.each(languages)('names the standard contractual clauses and Stripe’s automated fraud check (%s)', (language) => {
+    const text = textOf(render(language))
+
+    expect(text).toMatch(/Standardvertragsklauseln|standard contractual clauses/)
+    expect(text).toContain('Stripe Radar')
   })
 })
 

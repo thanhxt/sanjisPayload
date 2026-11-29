@@ -15,10 +15,14 @@ const text = {
     owner: { de: "Inhaber", en: "Owner" },
     contact: { de: "Kontakt", en: "Contact" },
     phone: { de: "Telefon", en: "Phone" },
-    vatTitle: { de: "Umsatzsteuer-ID", en: "VAT ID" },
+    idTitle: { de: "Identifikationsnummern", en: "Identification numbers" },
     vatText: {
         de: "Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:",
         en: "VAT identification number pursuant to § 27a of the German VAT Act (UStG):",
+    },
+    businessIdText: {
+        de: "Wirtschafts-Identifikationsnummer gemäß § 139c Abgabenordnung:",
+        en: "Business identification number pursuant to § 139c of the German Fiscal Code (AO):",
     },
     disputeTitle: { de: "Verbraucherstreitbeilegung", en: "Consumer dispute resolution" },
     disputeText: {
@@ -42,7 +46,15 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     );
 }
 
-export function ImpressumContent({ language, vatId = operator.vatId }: { language: Language; vatId?: string }) {
+export function ImpressumContent({
+    language,
+    vatId = operator.vatId,
+    businessId = operator.businessId,
+}: {
+    language: Language;
+    vatId?: string;
+    businessId?: string;
+}) {
     return (
         <div className="bg-zinc-900 text-white py-16 min-h-screen">
             <div className="max-w-[900px] mx-auto px-4">
@@ -62,9 +74,10 @@ export function ImpressumContent({ language, vatId = operator.vatId }: { languag
                     <div>E-Mail: <a href={`mailto:${operator.email}`} className={linkClass}>{operator.email}</a></div>
                 </Section>
 
-                {vatId && (
-                    <Section title={text.vatTitle[language]}>
-                        <p>{text.vatText[language]} {vatId}</p>
+                {(vatId || businessId) && (
+                    <Section title={text.idTitle[language]}>
+                        {vatId && <p>{text.vatText[language]} {vatId}</p>}
+                        {businessId && <p>{text.businessIdText[language]} {businessId}</p>}
                     </Section>
                 )}
 

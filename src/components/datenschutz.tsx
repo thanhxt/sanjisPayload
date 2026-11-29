@@ -139,8 +139,9 @@ function DatenschutzDE() {
             </Section>
 
             <Section title="6. Webanalyse mit Umami">
-                <P>Um zu verstehen, wie unsere Website genutzt wird, und sie zu verbessern, verwenden wir die Open-Source-Software <strong>Umami</strong>. Umami läuft auf unserem eigenen Server (umami.sanjiskitchen.de), es werden keine Daten an Dritte übermittelt. Umami setzt keine Cookies und speichert nichts auf Ihrem Endgerät.</P>
-                <P>Erfasst werden die aufgerufenen Seiten, die Referrer-URL, Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Sprache, die ungefähre Herkunft (Land bzw. Region, aus der IP-Adresse abgeleitet) sowie einzelne Interaktionen, etwa ein Klick auf unsere Telefonnummer, ein Sprachwechsel oder ein Gutscheinkauf. Ihre IP-Adresse wird nicht gespeichert. Besuche werden über einen anonymen, regelmäßig wechselnden Hashwert zusammengefasst, sodass wir keine Rückschlüsse auf Ihre Person ziehen können.</P>
+                <P>Um zu verstehen, wie unsere Website genutzt wird, und sie zu verbessern, verwenden wir die Open-Source-Software <strong>Umami</strong>. Umami läuft auf unserem eigenen Server (umami.sanjiskitchen.de), es werden keine Daten an Dritte übermittelt. Umami setzt keine Cookies und legt keine Daten auf Ihrem Endgerät ab. Das Umami-Skript liest beim Laden aber Eigenschaften Ihres Browsers aus (z. B. Bildschirmgröße und Sprache) und prüft im lokalen Speicher, ob ein Opt-out-Eintrag (<Code>umami.disabled</Code>) gesetzt ist.</P>
+                <P>Erfasst werden die aufgerufenen Seiten, die Referrer-URL, Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Sprache, der ungefähre Standort (Land, Region und Stadt, aus der IP-Adresse abgeleitet), Messwerte zur Ladegeschwindigkeit der Seiten (Core Web Vitals) sowie einzelne Interaktionen, etwa ein Klick auf unsere Telefonnummer, ein Sprachwechsel oder ein Gutscheinkauf (mit Betrag und Währung, ohne Angaben zu Ihrer Person).</P>
+                <P>Ihre IP-Adresse wird nicht gespeichert. Besuche werden über einen regelmäßig wechselnden Hashwert zusammengefasst, der aus IP-Adresse, Browser-Kennung und einem geheimen Schlüssel gebildet wird. Die Daten sind damit pseudonymisiert. Wir führen sie nicht mit anderen Daten zusammen und versuchen nicht, Sie zu identifizieren.</P>
                 <P>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der statistischen Auswertung, um unser Angebot zu verbessern. Sie können dem jederzeit widersprechen (Abschnitt 13).</P>
             </Section>
 
@@ -152,7 +153,7 @@ function DatenschutzDE() {
                 <P>Um das Kontaktformular vor Spam zu schützen, nutzen wir die Open-Source-Lösung <strong>Cap</strong>, die auf unserem eigenen Server läuft. Ihr Browser löst dabei eine kleine Rechenaufgabe (Proof-of-Work). Cap setzt keine Cookies und übermittelt keine Daten an Dritte; verarbeitet werden nur die technisch nötigen Verbindungsdaten wie Ihre IP-Adresse. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Schutz vor Missbrauch).</P>
 
                 <H3>E-Mail-Versand über Google</H3>
-                <P>Für Nachrichten aus dem Kontaktformular sowie für Bestellbestätigungen und Gutscheine nutzen wir den E-Mail-Dienst Gmail der <strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irland. Dabei werden Inhalt und Metadaten der E-Mails auf Servern von Google verarbeitet. Eine Übermittlung an die Google LLC in den USA ist möglich. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO). Weitere Informationen: <ExtLink href="https://policies.google.com/privacy" /></P>
+                <P>Für Nachrichten aus dem Kontaktformular sowie für Bestellbestätigungen und Gutscheine nutzen wir den E-Mail-Dienst Gmail der <strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irland. Dabei werden Inhalt und Metadaten der E-Mails auf Servern von Google verarbeitet. Eine Übermittlung an die Google LLC in den USA ist möglich. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO). Soweit eine Übermittlung nicht davon erfasst ist, stützt sich Google auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Weitere Informationen: <ExtLink href="https://policies.google.com/privacy" /></P>
             </Section>
 
             <Section title="8. Tischreservierung über OpenTable">
@@ -162,13 +163,13 @@ function DatenschutzDE() {
             </Section>
 
             <Section title="9. Google Maps">
-                <P>Um unseren Standort anzuzeigen, binden wir eine Karte von Google Maps der <strong>Google Ireland Limited</strong> (Anschrift siehe Abschnitt 7) ein. Die Karte wird erst geladen, wenn Sie den funktionalen Cookies zugestimmt haben (§ 25 Abs. 1 TDDDG; Art. 6 Abs. 1 lit. a DSGVO). Dann werden unter anderem Ihre IP-Adresse an Google übertragen, und Google kann Cookies setzen. Eine Übermittlung an die Google LLC in den USA ist möglich (EU-US Data Privacy Framework, siehe Abschnitt 7).</P>
+                <P>Um unseren Standort anzuzeigen, binden wir eine Karte von Google Maps der <strong>Google Ireland Limited</strong> (Anschrift siehe Abschnitt 7) ein. Die Karte wird erst geladen, wenn Sie den funktionalen Cookies zugestimmt haben (§ 25 Abs. 1 TDDDG; Art. 6 Abs. 1 lit. a DSGVO). Dann werden unter anderem Ihre IP-Adresse an Google übertragen, und Google kann Cookies setzen. Eine Übermittlung an die Google LLC in den USA ist möglich (Data Privacy Framework bzw. Standardvertragsklauseln, siehe Abschnitt 7).</P>
                 <P>Unsere Links zu Parkhäusern und zur Wegbeschreibung öffnen Google Maps in einem neuen Tab. Dort gilt die Datenschutzerklärung von Google: <ExtLink href="https://policies.google.com/privacy" /></P>
             </Section>
 
             <Section title="10. Gutscheinkauf und Zahlung (Stripe)">
                 <P>Gutscheine können Sie direkt auf unserer Website kaufen. Die Zahlung wickelt der Zahlungsdienstleister <strong>Stripe Payments Europe, Ltd.</strong>, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland, ab. Das Bezahlformular stellt Stripe bereit. Ihre Zahlungsdaten (z. B. Kartennummer) geben Sie ausschließlich bei Stripe ein, wir erhalten sie nicht.</P>
-                <P>Stripe verarbeitet Ihre Angaben im Bezahlformular (z. B. E-Mail-Adresse, Name, ggf. Telefonnummer und Rechnungsadresse, Zahlungsdaten) sowie Geräte- und Verbindungsdaten wie Ihre IP-Adresse und setzt Cookies, um die Zahlung abzuwickeln und Betrug zu verhindern. Für bestimmte Zwecke, etwa Betrugsprävention und eigene gesetzliche Pflichten, ist Stripe selbst verantwortlich. Eine Übermittlung an die Stripe, Inc. in den USA ist möglich. Stripe, Inc. ist unter dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: <ExtLink href="https://stripe.com/de/privacy" /></P>
+                <P>Stripe verarbeitet Ihre Angaben im Bezahlformular (z. B. E-Mail-Adresse, Name, ggf. Telefonnummer und Rechnungsadresse, Zahlungsdaten) sowie Geräte- und Verbindungsdaten wie Ihre IP-Adresse und setzt Cookies, um die Zahlung abzuwickeln und Betrug zu verhindern. Dazu bewertet Stripe jede Zahlung automatisiert auf Betrugsrisiken (Stripe Radar); Zahlungen mit hohem Risiko können dabei abgelehnt werden. Für bestimmte Zwecke, etwa Betrugsprävention und eigene gesetzliche Pflichten, ist Stripe selbst verantwortlich. Eine Übermittlung an die Stripe, Inc. in den USA ist möglich. Stripe, Inc. ist unter dem EU-US Data Privacy Framework zertifiziert; soweit eine Übermittlung nicht davon erfasst ist, stützt sich Stripe auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Weitere Informationen: <ExtLink href="https://stripe.com/de/privacy" /></P>
                 <P>Nach erfolgreicher Zahlung speichern wir Ihren Namen, Ihre E-Mail-Adresse, ggf. Ihre Telefonnummer, den Betrag, das Bestelldatum, die Zahlungsreferenz von Stripe sowie den Gutscheincode mit Wert und Gültigkeit. Gutschein und Bestellbestätigung senden wir Ihnen per E-Mail (Abschnitt 7).</P>
                 <P>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) und, für die Aufbewahrung, Art. 6 Abs. 1 lit. c DSGVO. Buchungsrelevante Unterlagen bewahren wir nach § 147 AO und § 257 HGB bis zu 8 Jahre auf, Geschäftsbriefe 6 Jahre. Danach werden die Daten gelöscht.</P>
             </Section>
@@ -202,7 +203,8 @@ function DatenschutzDE() {
             </Section>
 
             <Section title="14. Pflicht zur Bereitstellung und automatisierte Entscheidungen">
-                <P>Sie sind nicht verpflichtet, uns personenbezogene Daten bereitzustellen. Ohne die erforderlichen Angaben können wir Ihre Anfrage, Reservierung oder Bestellung jedoch nicht bearbeiten. Eine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22 DSGVO) findet nicht statt.</P>
+                <P>Sie sind nicht verpflichtet, uns personenbezogene Daten bereitzustellen. Ohne die erforderlichen Angaben können wir Ihre Anfrage, Reservierung oder Bestellung jedoch nicht bearbeiten.</P>
+                <P>Wir selbst treffen keine automatisierten Entscheidungen einschließlich Profiling (Art. 22 DSGVO). Beim Gutscheinkauf prüft Stripe jedoch automatisiert das Betrugsrisiko und kann eine Zahlung ablehnen (Abschnitt 10). In diesem Fall können Sie eine andere Zahlungsart verwenden oder sich an uns wenden.</P>
             </Section>
 
             <Section title="15. Änderungen dieser Datenschutzerklärung">
@@ -293,8 +295,9 @@ function PrivacyEN() {
             </Section>
 
             <Section title="6. Web analytics with Umami">
-                <P>To understand how our website is used and to improve it, we use the open-source software <strong>Umami</strong>. Umami runs on our own server (umami.sanjiskitchen.de) and no data is shared with third parties. Umami does not set cookies and does not store anything on your device.</P>
-                <P>It records the pages viewed, the referrer URL, browser, operating system, device type, screen size, language, approximate location (country or region, derived from the IP address) and certain interactions, such as tapping our phone number, switching the language or buying a voucher. Your IP address is not stored. Visits are grouped using an anonymous hash that changes regularly, so we cannot identify you.</P>
+                <P>To understand how our website is used and to improve it, we use the open-source software <strong>Umami</strong>. Umami runs on our own server (umami.sanjiskitchen.de) and no data is shared with third parties. Umami does not set cookies and does not store any data on your device. When it loads, however, the Umami script reads properties of your browser (e.g. screen size and language) and checks local storage for an opt-out entry (<Code>umami.disabled</Code>).</P>
+                <P>It records the pages viewed, the referrer URL, browser, operating system, device type, screen size, language, approximate location (country, region and city, derived from the IP address), page loading-speed metrics (Core Web Vitals) and certain interactions, such as tapping our phone number, switching the language or buying a voucher (with amount and currency, but no details about you).</P>
+                <P>Your IP address is not stored. Visits are grouped using a regularly changing hash built from the IP address, the browser identifier and a secret key, so the data is pseudonymised. We do not combine it with other data and do not try to identify you.</P>
                 <P>The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is statistical analysis to improve our website. You can object at any time (section 13).</P>
             </Section>
 
@@ -306,7 +309,7 @@ function PrivacyEN() {
                 <P>To protect the contact form from spam, we use the open-source solution <strong>Cap</strong>, which runs on our own server. Your browser solves a small computing task (proof of work). Cap does not set cookies and does not share data with third parties; it only processes the technical connection data it needs, such as your IP address. The legal basis is Art. 6(1)(f) GDPR (preventing abuse).</P>
 
                 <H3>Sending emails via Google</H3>
-                <P>For messages from the contact form, order confirmations and vouchers, we use the Gmail email service of <strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Ireland. The content and metadata of these emails are processed on Google&apos;s servers, and may be transferred to Google LLC in the USA. Google LLC is certified under the EU-US Data Privacy Framework, which is covered by an adequacy decision of the European Commission (Art. 45 GDPR). More information: <ExtLink href="https://policies.google.com/privacy" /></P>
+                <P>For messages from the contact form, order confirmations and vouchers, we use the Gmail email service of <strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Ireland. The content and metadata of these emails are processed on Google&apos;s servers, and may be transferred to Google LLC in the USA. Google LLC is certified under the EU-US Data Privacy Framework, which is covered by an adequacy decision of the European Commission (Art. 45 GDPR). Where a transfer is not covered by it, Google relies on the European Commission&apos;s standard contractual clauses (Art. 46(2)(c) GDPR). More information: <ExtLink href="https://policies.google.com/privacy" /></P>
             </Section>
 
             <Section title="8. Table reservations via OpenTable">
@@ -316,13 +319,13 @@ function PrivacyEN() {
             </Section>
 
             <Section title="9. Google Maps">
-                <P>To show our location, we embed a map from Google Maps, provided by <strong>Google Ireland Limited</strong> (address in section 7). The map is only loaded once you accept functional cookies (§ 25(1) TDDDG; Art. 6(1)(a) GDPR). Google then receives data such as your IP address and may set cookies. Data may be transferred to Google LLC in the USA (EU-US Data Privacy Framework, see section 7).</P>
+                <P>To show our location, we embed a map from Google Maps, provided by <strong>Google Ireland Limited</strong> (address in section 7). The map is only loaded once you accept functional cookies (§ 25(1) TDDDG; Art. 6(1)(a) GDPR). Google then receives data such as your IP address and may set cookies. Data may be transferred to Google LLC in the USA (Data Privacy Framework or standard contractual clauses, see section 7).</P>
                 <P>Our links to car parks and directions open Google Maps in a new tab, where Google&apos;s privacy policy applies: <ExtLink href="https://policies.google.com/privacy" /></P>
             </Section>
 
             <Section title="10. Voucher purchases and payment (Stripe)">
                 <P>You can buy vouchers directly on our website. Payments are handled by the payment provider <strong>Stripe Payments Europe, Ltd.</strong>, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Ireland. The payment form is provided by Stripe. You enter your payment details (e.g. card number) only with Stripe; we never receive them.</P>
-                <P>Stripe processes the details you enter in the payment form (e.g. email address, name, phone number and billing address where requested, payment details) as well as device and connection data such as your IP address, and sets cookies to process the payment and prevent fraud. Stripe is itself responsible for certain purposes, such as fraud prevention and its own legal obligations. Data may be transferred to Stripe, Inc. in the USA. Stripe, Inc. is certified under the EU-US Data Privacy Framework. More information: <ExtLink href="https://stripe.com/privacy" /></P>
+                <P>Stripe processes the details you enter in the payment form (e.g. email address, name, phone number and billing address where requested, payment details) as well as device and connection data such as your IP address, and sets cookies to process the payment and prevent fraud. To do so, Stripe automatically scores every payment for fraud risk (Stripe Radar), and high-risk payments may be declined. Stripe is itself responsible for certain purposes, such as fraud prevention and its own legal obligations. Data may be transferred to Stripe, Inc. in the USA. Stripe, Inc. is certified under the EU-US Data Privacy Framework; where a transfer is not covered by it, Stripe relies on the European Commission&apos;s standard contractual clauses (Art. 46(2)(c) GDPR). More information: <ExtLink href="https://stripe.com/privacy" /></P>
                 <P>After a successful payment we store your name, email address, phone number (if provided), the amount, the order date, Stripe&apos;s payment reference and the voucher code with its value and validity. We send you the voucher and the order confirmation by email (section 7).</P>
                 <P>The legal basis is Art. 6(1)(b) GDPR (performance of the contract) and, for retention, Art. 6(1)(c) GDPR. We keep accounting records for up to 8 years and business correspondence for 6 years under § 147 of the German Fiscal Code (AO) and § 257 of the German Commercial Code (HGB). The data is then deleted.</P>
             </Section>
@@ -356,7 +359,8 @@ function PrivacyEN() {
             </Section>
 
             <Section title="14. Obligation to provide data and automated decisions">
-                <P>You are not obliged to provide us with personal data. Without the required details, however, we cannot handle your enquiry, reservation or order. We do not use automated decision-making, including profiling (Art. 22 GDPR).</P>
+                <P>You are not obliged to provide us with personal data. Without the required details, however, we cannot handle your enquiry, reservation or order.</P>
+                <P>We do not make any automated decisions ourselves, including profiling (Art. 22 GDPR). When you buy a voucher, however, Stripe automatically checks the fraud risk and may decline a payment (section 10). If that happens, you can use another payment method or contact us.</P>
             </Section>
 
             <Section title="15. Changes to this privacy policy">
