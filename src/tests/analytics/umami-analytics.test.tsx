@@ -13,7 +13,7 @@ vi.mock('next/script', () => ({
 
 import UmamiAnalytics from '@/components/analytics/umami-analytics'
 import TrackVoucherPurchase from '@/components/analytics/track-voucher-purchase'
-import { trackEvent, AnalyticsEvent, PURCHASE_TRACKED_KEY_PREFIX, umamiBeforeSend } from '@/lib/analytics'
+import { trackEvent, AnalyticsEvent, umamiBeforeSend } from '@/lib/analytics'
 import { click, mount } from '../seasonal/dom-helpers'
 
 let view: ReturnType<typeof mount> | undefined
@@ -98,13 +98,13 @@ describe('UmamiAnalytics', () => {
 })
 
 describe('TrackVoucherPurchase', () => {
-  it('reports the purchase once, even when the return page is opened again', () => {
+  it('reports the purchase once, even if the component mounts again, and stores nothing', () => {
     view = mount(<TrackVoucherPurchase orderRef="abcd1234" amount={100} currency="EUR" />)
     view.unmount()
     view = mount(<TrackVoucherPurchase orderRef="abcd1234" amount={100} currency="EUR" />)
 
     expect(track).toHaveBeenCalledTimes(1)
     expect(track).toHaveBeenCalledWith('voucher-purchase', { revenue: 100, currency: 'EUR' })
-    expect(localStorage.getItem(`${PURCHASE_TRACKED_KEY_PREFIX}abcd1234`)).toBe('1')
+    expect(localStorage.length).toBe(0)
   })
 })
