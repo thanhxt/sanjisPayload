@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from 'react';
-import Image from 'next/image';
+import BlurredBackdrop from './blurred-backdrop';
 import { useLanguage } from './contexts/language-context';
 import { useCookieConsent, showConsentPreferences } from '@/hooks/useCookieConsent';
 import { Button } from './ui/button';
@@ -49,20 +49,7 @@ export default function Reservations() {
 
     return (
         <div className="relative bg-[#020002] text-white py-12 min-h-[50vh] flex items-center justify-center overflow-hidden">
-            {/* Blurred Background Image */}
-            <div className="absolute inset-0 z-0">
-                <Image
-                    src="/Sanjis_Julio-34.jpg"
-                    alt="Background"
-                    width={1920}
-                    height={1080}
-                    quality={45}
-                    sizes="100vw"
-                    priority
-                    className="object-cover blur-sm opacity-40 scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/90" />
-            </div>
+            <BlurredBackdrop />
             {/* Content */}
             <div className="container mx-auto relative z-10 flex flex-col items-center justify-center min-h-fit px-4">
                 <div className="max-w-4xl w-full text-center mb-10 animate-in fade-in slide-in-from-bottom-8 duration-700">

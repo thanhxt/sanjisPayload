@@ -1,6 +1,24 @@
 'use client'
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
+import LazyVideo from '@/components/lazy-video';
 import { Gallery } from '@/type/galleryType';
+
+export const GALLERY_VIDEOS = ['/gallery1.mp4', '/gallery2.mp4'] as const;
+
+/** Grid cell width: half of the middle third on desktop, half the screen when stacked. */
+export const GALLERY_IMAGE_SIZES = '(max-width: 900px) 47vw, 15vw';
+
+// Inline because styled-jsx below does not reach into the LazyVideo child.
+const sideVideoStyle: CSSProperties = {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    borderRadius: '8px',
+};
 
 export default function GalleryContent({ gallery }: { gallery: Gallery[] }) {
 
@@ -8,43 +26,24 @@ export default function GalleryContent({ gallery }: { gallery: Gallery[] }) {
         <div className="gallery-outer">
             <div className="gallery-inner">
                 <div className="side left">
-                    <video 
-                        src="/gallery1.mp4" 
-                        autoPlay 
-                        muted 
-                        loop 
-                        playsInline
-                        disablePictureInPicture
-                        controls={false}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px' }}
-                    />
+                    <LazyVideo src={GALLERY_VIDEOS[0]} style={sideVideoStyle} />
                 </div>
                 <div className="center-grid">
                     {gallery.map((item) => (
                         <div className="grid-item" key={item.id || item.images.id || item.images.filename}>
-                            <Image 
+                            <Image
                                 src={item.images.url}
                                 alt={item.images.alt || 'Gallery Image'}
-                                width={400} 
-                                height={400} 
-                                quality={95}
-                                loading="eager"
+                                width={400}
+                                height={400}
+                                sizes={GALLERY_IMAGE_SIZES}
                                 style={{ objectFit: 'cover', borderRadius: '8px' }}
                             />
                         </div>
                     ))}
                 </div>
                 <div className="side right">
-                    <video 
-                        src="/gallery2.mp4" 
-                        autoPlay 
-                        muted 
-                        loop 
-                        playsInline
-                        disablePictureInPicture
-                        controls={false}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px' }}
-                    />
+                    <LazyVideo src={GALLERY_VIDEOS[1]} style={sideVideoStyle} />
                 </div>
             </div>
             <style jsx>{`
@@ -89,15 +88,6 @@ export default function GalleryContent({ gallery }: { gallery: Gallery[] }) {
                     width: 100%;
                     height: 100%;
                     transition: transform 0.3s ease;
-                }
-                .side video {
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    border-radius: 8px;
                 }
                 @media (max-width: 900px) {
                     .gallery-inner {

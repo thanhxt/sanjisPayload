@@ -1,10 +1,18 @@
 'use client';
 
 import React from 'react';
+import { preload } from 'react-dom';
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 
+export const HERO_VIDEO = '/LandingPageVideo2.mp4';
+/** First frame of the hero video, shown until the video can play. */
+export const HERO_POSTER = '/LandingPageVideo2-poster.jpg';
+
 export default function LandingPage() {
+    // The poster is the first thing visitors see; fetch it before anything below the fold.
+    preload(HERO_POSTER, { as: 'image', fetchPriority: 'high' });
+
     return (
         <div className="relative h-screen w-full overflow-hidden">
             {/* Main Video */}
@@ -13,9 +21,10 @@ export default function LandingPage() {
                 loop
                 muted
                 playsInline
+                poster={HERO_POSTER}
                 className="absolute inset-0 w-full h-full object-cover"
             >
-                <source src="/LandingPageVideo2.MOV" type="video/mp4" />
+                <source src={HERO_VIDEO} type="video/mp4" />
                 Your browser does not support the video tag.
             </video>
 
@@ -33,8 +42,8 @@ export default function LandingPage() {
                         alt="Sanji's Kitchen Logo" 
                         width={192}
                         height={192}
-                        priority
-                        className="w-full h-full invert" 
+                        preload
+                        className="w-full h-full invert"
                     />
                 </div>
                 <ChevronDown 
