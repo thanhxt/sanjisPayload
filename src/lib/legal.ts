@@ -18,12 +18,19 @@ export const operator = {
    * here: it is not a USt-IdNr and does not belong in the Impressum.
    */
   vatId: '',
+  /**
+   * Wirtschafts-Identifikationsnummer nach § 139c AO (format DE + 9 digits +
+   * "-" + 5 digits, e.g. DE123456789-00001). The BZSt has been assigning them
+   * in stages since November 2024; add it here once the letter arrives.
+   * § 5 Abs. 1 Nr. 6 DDG requires it in the Impressum once it exists.
+   */
+  businessId: '',
 } as const
 
 /** Date shown as "Stand" on the privacy policy. Update it with every content change. */
 export const privacyPolicyUpdated = {
-  de: '29. November 2026',
-  en: '29 November 2026',
+  de: '30. November 2026',
+  en: '30 November 2026',
 } as const
 
 /** Supervisory authority for private businesses in Bavaria (Art. 77 DSGVO). */
