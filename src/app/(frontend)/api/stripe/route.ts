@@ -6,7 +6,14 @@ import { NextRequest, NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe'
 
 async function fetchClientSecret() {
-    const origin = (await headers()).get('origin')
+    // Prefer the request's Origin header, but fall back to the known site URL:
+    // some clients (proxies, same-origin requests in certain browsers, bots/health
+    // checks) don't send an Origin header, which previously produced an invalid
+    // return_url like "null/return?..." and made Stripe reject the session.
+    const origin =
+      (await headers()).get('origin') ||
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      'http://localhost:3000'
 
     // Create Checkout Sessions from body params.
     const session = await stripe.checkout.sessions.create({
