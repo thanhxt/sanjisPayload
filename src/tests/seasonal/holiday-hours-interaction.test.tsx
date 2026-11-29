@@ -12,10 +12,12 @@ vi.mock('next/link', () => ({
   ),
 }))
 
-import HolidayHoursNotice, { useHolidayHoursNotice } from '@/components/newYear/holidayHoursNotice'
+import { useHolidayHoursNotice } from '@/components/newYear/holidayHoursNotice'
+import SeasonalPopups from '@/components/newYear/seasonalPopups'
 import { LanguageProvider } from '@/components/contexts/language-context'
 import { MenuContext } from '@/components/contexts/menu-context'
 import { holidayHours } from '@/lib/seasonal/holiday-hours'
+import { newYearPopup } from '@/lib/seasonal/new-year-popup'
 import { needsRaisedTriggers } from '@/lib/seasonal/triggers'
 import { advance, byLabel, click, mount } from './dom-helpers'
 
@@ -29,7 +31,7 @@ function renderNotice({ menuOpen = false }: { menuOpen?: boolean } = {}) {
       <MenuContext.Provider value={{ menuOpen, setMenuOpen: () => {} }}>{children}</MenuContext.Provider>
     </LanguageProvider>
   )
-  return mount(wrap(<HolidayHoursNotice />))
+  return mount(wrap(<SeasonalPopups />))
 }
 
 let view: ReturnType<typeof mount> | undefined
@@ -40,6 +42,8 @@ beforeEach(() => {
   sessionStorage.clear()
   localStorage.clear()
   navigation.pathname = '/'
+  // The New Year's Eve poster opens first; mark it as seen so these tests cover the notice alone.
+  sessionStorage.setItem(newYearPopup.storageKey, 'true')
 })
 
 afterEach(() => {

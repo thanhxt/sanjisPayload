@@ -7,7 +7,7 @@ import { Cormorant_Garamond } from 'next/font/google'
 import CookieConsentComponent from "@/components/cookie-consent";
 import { LanguageProvider } from "@/components/contexts/language-context";
 import { MenuContextProvider } from "@/components/contexts/menu-context";
-import HolidayHoursNotice from "@/components/newYear/holidayHoursNotice";
+import SeasonalPopups from "@/components/newYear/seasonalPopups";
 import "@/lib/init-cleanup";
 import Script from "next/script";
 
@@ -123,7 +123,7 @@ export default function RootLayout({
         <LanguageProvider>
           <MenuContextProvider>
             <Navbar />
-            <HolidayHoursNotice />
+            <SeasonalPopups />
             {children}
             <Footer />
           </MenuContextProvider>
