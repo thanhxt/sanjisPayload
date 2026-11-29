@@ -1,12 +1,10 @@
 'use client'
 
-import { useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { CalendarClock, X } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { useLanguage } from '@/components/contexts/language-context'
-import { MenuContext } from '@/components/contexts/menu-context'
-import { SeasonalTriggerStack, seasonalTriggerClassName } from '@/components/newYear/seasonalTriggerStack'
+import { seasonalTriggerClassName } from '@/components/newYear/seasonalTriggerStack'
 import {
   describeHolidayDay,
   holidayHours,
@@ -115,24 +113,4 @@ export function useHolidayHoursNotice({ autoOpen = true }: { autoOpen?: boolean 
       rememberHolidayNoticeDismissed(getSessionStorage())
     },
   }
-}
-
-export default function HolidayHoursNotice() {
-  const { language } = useLanguage()
-  const { menuOpen } = useContext(MenuContext)
-  const notice = useHolidayHoursNotice()
-
-  // Stay out of the way while the mobile menu overlay is open.
-  if (menuOpen) return null
-
-  return (
-    <>
-      {notice.isOpen && <HolidayHoursCard language={language} onDismiss={notice.dismiss} />}
-      {notice.isTriggerVisible && (
-        <SeasonalTriggerStack>
-          <HolidayHoursTrigger language={language} onClick={notice.open} />
-        </SeasonalTriggerStack>
-      )}
-    </>
-  )
 }

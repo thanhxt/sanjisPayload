@@ -1,7 +1,10 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 
-import HolidayHoursNotice, { HolidayHoursCard } from '@/components/newYear/holidayHoursNotice'
+vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
+
+import { HolidayHoursCard } from '@/components/newYear/holidayHoursNotice'
+import SeasonalPopups from '@/components/newYear/seasonalPopups'
 import { LanguageProvider } from '@/components/contexts/language-context'
 import {
   describeHolidayDay,
@@ -161,11 +164,11 @@ describe('HolidayHoursCard', () => {
   })
 })
 
-describe('HolidayHoursNotice', () => {
+describe('SeasonalPopups', () => {
   it('renders nothing on the server, so it cannot cause a hydration mismatch', () => {
     const html = renderToStaticMarkup(
       <LanguageProvider>
-        <HolidayHoursNotice />
+        <SeasonalPopups />
       </LanguageProvider>,
     )
     expect(html).toBe('')
