@@ -163,6 +163,18 @@ describe('Datenschutzerklärung', () => {
     expect(text).toMatch(/Standardvertragsklauseln|standard contractual clauses/)
     expect(text).toContain('Stripe Radar')
   })
+
+  it.each(languages)('runs Umami only with consent to the statistics category (%s)', (language) => {
+    const text = textOf(render(language))
+    const de = language === 'de'
+
+    // Matches the `analytics` cookie category ("Statistik" / "Statistics") in cookieconsent-config.
+    expect(text).toContain(de ? 'Statistik (nur mit Ihrer Einwilligung)' : 'Statistics (only with your consent)')
+    expect(text).toContain(de ? 'der Kategorie „Statistik“ zustimmen' : 'accept the “Statistics” category')
+    expect(text).toContain(de ? 'wird das Skript nicht geladen' : 'the script is not loaded')
+    // Reach measurement is never "strictly necessary" (§ 25 TDDDG), so no legitimate-interest basis.
+    expect(text).not.toMatch(/statistischen Auswertung|legitimate interest is statistical analysis/)
+  })
 })
 
 describe('third-party requests', () => {
