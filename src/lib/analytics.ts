@@ -1,6 +1,9 @@
 /**
  * Privacy-safe helpers around the self-hosted Umami tracker.
  *
+ * Umami only runs with consent (cookie-banner category "analytics",
+ * § 25 Abs. 1 TDDDG): without it the script is not loaded and no event is sent.
+ *
  * The privacy policy promises that Umami stores no personal data, so event data
  * must never contain names, e-mail addresses of guests, phone numbers or Stripe
  * ids. Only our own business details (e.g. which of our addresses was clicked)
@@ -15,7 +18,7 @@ export type UmamiPayload = { url?: string; referrer?: string } & Record<string, 
 declare global {
   interface Window {
     umami?: { track: (eventName: string, data?: UmamiEventData) => unknown }
-    umamiBeforeSend?: (type: string, payload: UmamiPayload) => UmamiPayload
+    umamiBeforeSend?: (type: string, payload: UmamiPayload) => UmamiPayload | null
   }
 }
 
@@ -25,6 +28,15 @@ export const UMAMI_WEBSITE_ID = 'd6fc4869-fc14-4e60-8d83-054916944289'
 export const UMAMI_DOMAINS = ['sanjiskitchen.de', 'www.sanjiskitchen.de']
 /** Name of the window function the tracker runs on every payload (`data-before-send`). */
 export const UMAMI_BEFORE_SEND = 'umamiBeforeSend'
+/** Cookie-banner category that has to be accepted before Umami may run. */
+export const ANALYTICS_CONSENT_CATEGORY = 'analytics'
+
+/**
+ * `pending` until the cookie banner has told us the visitor's choice (it starts
+ * after the first render), then `granted` or `denied`.
+ */
+export type AnalyticsConsent = 'pending' | 'granted' | 'denied'
+let consent: AnalyticsConsent = 'pending'
 
 export const AnalyticsEvent = {
   phoneClick: 'phone-click',
@@ -47,8 +59,10 @@ export type AnalyticsEventName = (typeof AnalyticsEvent)[keyof typeof AnalyticsE
 export const SENSITIVE_QUERY_PARAMS = ['session_id']
 
 /**
- * Events fired before the tracker script has loaded (pop-ups, the purchase on
- * /return) wait here and are sent once it is ready. Capped so a blocked
+ * Events fired before the tracker can send (the banner hasn't reported yet, or
+ * the script is still loading, e.g. the purchase on /return) wait here in
+ * memory. They are sent only if consent is granted and dropped if it is denied,
+ * so nothing from before a visitor's consent is ever sent. Capped so a blocked
  * tracker can't grow it without bound.
  */
 export const MAX_QUEUED_EVENTS = 20
@@ -62,11 +76,21 @@ function send(umami: NonNullable<Window['umami']>, name: AnalyticsEventName, dat
   }
 }
 
-/** Track a custom event; queued until the tracker has loaded. No-op on the server. */
+/** Record the visitor's analytics choice. Denying drops everything still queued. */
+export function setAnalyticsConsent(next: AnalyticsConsent): void {
+  consent = next
+  if (next === 'denied') queuedEvents.length = 0
+}
+
+export function getAnalyticsConsent(): AnalyticsConsent {
+  return consent
+}
+
+/** Track a custom event: sent with consent, dropped without, queued while unknown. No-op on the server. */
 export function trackEvent(name: AnalyticsEventName, data?: UmamiEventData): void {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || consent === 'denied') return
   const umami = window.umami
-  if (!umami) {
+  if (consent === 'pending' || !umami) {
     if (queuedEvents.length < MAX_QUEUED_EVENTS) queuedEvents.push([name, data])
     return
   }
@@ -75,7 +99,7 @@ export function trackEvent(name: AnalyticsEventName, data?: UmamiEventData): voi
 
 /** Send everything queued before the tracker loaded. Called from the script's onLoad. */
 export function flushQueuedEvents(): void {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || consent !== 'granted') return
   const umami = window.umami
   if (!umami) return
   for (const [name, data] of queuedEvents.splice(0)) send(umami, name, data)
@@ -122,8 +146,13 @@ export function stripSensitiveParams(value: string | undefined): string | undefi
   }
 }
 
-/** Runs on every payload before the tracker sends it (`data-before-send`). */
-export function umamiBeforeSend(_type: string, payload: UmamiPayload): UmamiPayload {
+/**
+ * Runs on every payload before the tracker sends it (`data-before-send`).
+ * Returning null makes the tracker drop it: that stops sending at once if
+ * consent is withdrawn while the script is still loaded on the page.
+ */
+export function umamiBeforeSend(_type: string, payload: UmamiPayload): UmamiPayload | null {
+  if (consent !== 'granted') return null
   return {
     ...payload,
     url: stripSensitiveParams(payload.url),

@@ -26,6 +26,7 @@ import { LanguageProvider } from '@/components/contexts/language-context'
 import { MenuContextProvider } from '@/components/contexts/menu-context'
 import { holidayHours } from '@/lib/seasonal/holiday-hours'
 import { newYearPopup } from '@/lib/seasonal/new-year-popup'
+import { setAnalyticsConsent } from '@/lib/analytics'
 import { advance, byLabel, click, mount, pressKey } from '../seasonal/dom-helpers'
 
 let view: ReturnType<typeof mount> | undefined
@@ -66,6 +67,7 @@ beforeEach(() => {
   navigation.pathname = '/'
   track = vi.fn<Track>()
   window.umami = { track }
+  setAnalyticsConsent('granted')
 })
 
 afterEach(() => {
