@@ -7,6 +7,7 @@ import { useEffect, useState, useContext } from "react"
 import { MenuContext, type MenuContextType } from "./contexts/menu-context"
 import { useLanguage } from "./contexts/language-context"
 import { NEW_YEAR_PATH, newYearEve } from "@/lib/seasonal/new-year"
+import { AnalyticsEvent, trackEvent } from "@/lib/analytics"
 
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false)
@@ -31,6 +32,9 @@ export default function Navbar() {
     }, [])
 
     const handleLanguageChange = (value: 'de' | 'en') => {
+        // The toggle reports '' when the active flag is clicked again; keep the language then.
+        if (!value || value === language) return
+        trackEvent(AnalyticsEvent.languageSwitch, { language: value })
         setLanguage(value)
     }
 

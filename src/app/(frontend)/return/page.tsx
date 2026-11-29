@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 
 import { stripe } from '@/lib/stripe'
+import TrackVoucherPurchase from '@/components/analytics/track-voucher-purchase'
 
 export const metadata = {
   title: "Bestellstatus | Sanji's – Steak, Grill & Bar München",
@@ -170,6 +171,11 @@ export default async function Return({ searchParams }: { searchParams: Promise<{
       
       return (
         <div className="min-h-screen bg-black text-white py-20">
+          <TrackVoucherPurchase
+            orderRef={session_id.slice(-8)}
+            amount={(amount_total || 0) / 100}
+            currency={currency?.toUpperCase() || 'EUR'}
+          />
           {/* Background with subtle pattern */}
           <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black opacity-90"></div>
           
