@@ -1,51 +1,89 @@
 'use client';
-import { useLanguage } from "./contexts/language-context";
 
-export default function Impressum() {
-    const { language } = useLanguage();
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { useLanguage } from "./contexts/language-context";
+import { operator } from "@/lib/legal";
+
+type Language = "de" | "en";
+
+const linkClass = "text-yellow-400 hover:underline";
+
+const text = {
+    title: { de: "Impressum", en: "Legal Notice" },
+    provider: { de: "Angaben gemäß § 5 DDG", en: "Information pursuant to § 5 DDG (German Digital Services Act)" },
+    owner: { de: "Inhaber", en: "Owner" },
+    contact: { de: "Kontakt", en: "Contact" },
+    phone: { de: "Telefon", en: "Phone" },
+    vatTitle: { de: "Umsatzsteuer-ID", en: "VAT ID" },
+    vatText: {
+        de: "Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:",
+        en: "VAT identification number pursuant to § 27a of the German VAT Act (UStG):",
+    },
+    disputeTitle: { de: "Verbraucherstreitbeilegung", en: "Consumer dispute resolution" },
+    disputeText: {
+        de: "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
+        en: "We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.",
+    },
+    privacyTitle: { de: "Datenschutz", en: "Privacy" },
+    privacyText: {
+        de: "Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer",
+        en: "For information on how we process your data, see our",
+    },
+    privacyLink: { de: "Datenschutzerklärung", en: "Privacy Policy" },
+} satisfies Record<string, Record<Language, string>>;
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+    return (
+        <section className="mb-8">
+            <h2 className="text-xl font-bold mb-3">{title}</h2>
+            {children}
+        </section>
+    );
+}
+
+export function ImpressumContent({ language, vatId = operator.vatId }: { language: Language; vatId?: string }) {
     return (
         <div className="bg-zinc-900 text-white py-16 min-h-screen">
             <div className="max-w-[900px] mx-auto px-4">
-                <h1 className="text-center text-4xl mb-8 font-bold">
-                    {language === "de" ? "Impressum" : "Legal Notice"}
-                </h1>
+                <h1 className="text-center text-4xl mb-8 font-bold">{text.title[language]}</h1>
 
-                <section className="mb-8">
-                    <h2 className="text-xl font-bold mb-3">{language === "de" ? "Angaben gemäß § 5 TMG" : "Information according to § 5 TMG"}</h2>
-                    <div>{language === "de" ? "Sanji's" : "Sanji's"}</div>
-                    <div>{language === "de" ? "Kellerstraße 32" : "Kellerstraße 32"}</div>
-                    <div>{language === "de" ? "81667 München" : "81667 München"}</div>
-                    <div className="mt-2 font-bold">{language === "de" ? "Vertreten durch:" : "Represented by:"}</div>
-                    <div>{language === "de" ? "Duong Phan Hai" : "Duong Phan Hai"}</div>
-                </section>
+                <Section title={text.provider[language]}>
+                    <address className="not-italic leading-relaxed">
+                        <strong>{operator.businessName}</strong><br />
+                        {text.owner[language]}: {operator.owner}<br />
+                        {operator.street}<br />
+                        {operator.postalCode} {operator.city}
+                    </address>
+                </Section>
 
-                <section className="mb-8">
-                    <h2 className="text-xl font-bold mb-3">{language === "de" ? "Kontakt" : "Contact"}</h2>
-                    <div>{language === "de" ? "Telefon: 089 37505678" : "Phone: +49 89 37505678"}</div>
-                    <div>{language === "de" ? "E-Mail: info@sanjiskitchen.de" : "E-Mail: info@sanjiskitchen.de"}</div>
-                </section>
+                <Section title={text.contact[language]}>
+                    <div>{text.phone[language]}: <a href={operator.phoneHref} className={linkClass}>{operator.phoneDisplay}</a></div>
+                    <div>E-Mail: <a href={`mailto:${operator.email}`} className={linkClass}>{operator.email}</a></div>
+                </Section>
 
-                <section className="mb-8">
-                    <h2 className="text-xl font-bold mb-3">{language === "de" ? "Umsatzsteuer-ID" : "VAT ID"}</h2>
-                    <div>{language === "de" ? "Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: 146/132/93354" : "VAT identification number according to § 27 a Umsatzsteuergesetz: 146/132/93354"}</div>
-                </section>
+                {vatId && (
+                    <Section title={text.vatTitle[language]}>
+                        <p>{text.vatText[language]} {vatId}</p>
+                    </Section>
+                )}
 
-                <section className="mb-8">
-                    <h2 className="text-xl font-bold mb-3">{language === "de" ? "EU-Streitschlichtung" : "EU Mediation"} <span role="img" aria-label="link">🔗</span></h2>
-                    <div>
-                        {language === "de" ? (
-                            <>
-                                Wir sind nicht bereit oder verpflichtet, an Streitbeteilugungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
-                            </>
-                        ) : (
-                            <>
-                                We are not prepared or obliged to participate in dispute resolution proceedings before a consumer mediation center.
-                            </>
-                        )}
-                    </div>
-                </section>
+                <Section title={text.disputeTitle[language]}>
+                    <p>{text.disputeText[language]}</p>
+                </Section>
 
+                <Section title={text.privacyTitle[language]}>
+                    <p>
+                        {text.privacyText[language]}{" "}
+                        <Link href="/datenschutz" className={linkClass}>{text.privacyLink[language]}</Link>.
+                    </p>
+                </Section>
             </div>
         </div>
     );
+}
+
+export default function Impressum() {
+    const { language } = useLanguage();
+    return <ImpressumContent language={language} />;
 }

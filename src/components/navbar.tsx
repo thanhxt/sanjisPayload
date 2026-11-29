@@ -1,6 +1,10 @@
 "use client"
 
 import Link from "next/link"
+// Flag icons (https://flagicons.lipis.dev/) are bundled from the npm package and served
+// from our own domain. Loading them from a CDN would send every visitor's IP address
+// to a third party without consent (see Datenschutzerklärung, section 4).
+import "flag-icons/css/flag-icons.min.css"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useEffect, useState, useContext } from "react"
@@ -40,14 +44,6 @@ export default function Navbar() {
 
     return (
         <div>
-            {/* Flag Icons 
-            https://www.npmjs.com/package/flag-icons
-            https://flagicons.lipis.dev/
-            */}
-            <link
-                rel="stylesheet"
-                href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css"
-            />
             <nav className={`fixed w-full z-50 transition-[background,backdrop-filter,border] duration-500 ease-out ${menuOpen
                 ? 'bg-black'
                 : isScrolled
