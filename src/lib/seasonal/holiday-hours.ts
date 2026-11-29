@@ -5,6 +5,13 @@
  * longer appears, so it doesn't need a separate PR to switch it off.
  */
 import type { Language, Localized } from './new-year'
+import {
+  isBeforeCutoff,
+  readSessionFlag,
+  writeSessionFlag,
+  type ReadableStorage,
+  type WritableStorage,
+} from './session-flags'
 
 export type HolidayStatus = 'open' | 'closed'
 
@@ -38,6 +45,8 @@ export const holidayHours = {
   greeting: { de: 'Frohe Weihnachten & Guten Rutsch!', en: 'Merry Christmas & Happy New Year!' } satisfies Localized,
   newYearLink: { de: 'Zum Silvester-Menü', en: "See the New Year's Eve menu" } satisfies Localized,
   close: { de: 'Schließen', en: 'Close' } satisfies Localized,
+  /** Label of the small bottom-right icon that shows the notice again. */
+  reopen: { de: 'Öffnungszeiten Feiertage anzeigen', en: 'Show holiday opening hours' } satisfies Localized,
 } as const
 
 /** Right-hand column of a row: the opening hours, or "Open" / "Closed". */
@@ -46,36 +55,29 @@ export function describeHolidayDay(day: HolidayDay, language: Language): string 
   return day.hours ?? holidayHours.status.open[language]
 }
 
-type ReadableStorage = Pick<Storage, 'getItem'>
-type WritableStorage = Pick<Storage, 'setItem'>
-
 /** Whether the season is still running at `now`. */
 export function isHolidayNoticeActive(now: Date = new Date()): boolean {
-  return now.getTime() < Date.parse(holidayHours.hideAfter)
+  return isBeforeCutoff(holidayHours.hideAfter, now)
+}
+
+/** Whether the visitor closed the notice earlier this session. */
+export function wasHolidayNoticeDismissed(storage: ReadableStorage | null | undefined): boolean {
+  return readSessionFlag(storage, holidayHours.storageKey)
 }
 
 /**
- * Whether to show the notice: during the season and unless the visitor
- * dismissed it this session. Storage errors (e.g. blocked storage in private
- * mode) fall back to showing it.
+ * Whether the notice should open by itself: during the season and unless the
+ * visitor dismissed it this session. Storage errors (e.g. blocked storage in
+ * private mode) fall back to showing it.
  */
 export function shouldShowHolidayNotice(
   storage: ReadableStorage | null | undefined,
   now: Date = new Date(),
 ): boolean {
-  if (!isHolidayNoticeActive(now)) return false
-  try {
-    return storage?.getItem(holidayHours.storageKey) !== 'true'
-  } catch {
-    return true
-  }
+  return isHolidayNoticeActive(now) && !wasHolidayNoticeDismissed(storage)
 }
 
 /** Remember the dismissal for this session; never throws. */
 export function rememberHolidayNoticeDismissed(storage: WritableStorage | null | undefined): void {
-  try {
-    storage?.setItem(holidayHours.storageKey, 'true')
-  } catch {
-    // Storage unavailable: the notice simply shows again on the next page load.
-  }
+  writeSessionFlag(storage, holidayHours.storageKey)
 }

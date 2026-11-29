@@ -6,21 +6,16 @@ import { CalendarClock, X } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { useLanguage } from '@/components/contexts/language-context'
 import { MenuContext } from '@/components/contexts/menu-context'
+import { SeasonalTriggerStack, seasonalTriggerClassName } from '@/components/newYear/seasonalTriggerStack'
 import {
   describeHolidayDay,
   holidayHours,
+  isHolidayNoticeActive,
   rememberHolidayNoticeDismissed,
-  shouldShowHolidayNotice,
+  wasHolidayNoticeDismissed,
 } from '@/lib/seasonal/holiday-hours'
+import { getSessionStorage } from '@/lib/seasonal/session-flags'
 import { NEW_YEAR_PATH, type Language } from '@/lib/seasonal/new-year'
-
-function getSessionStorage(): Storage | null {
-  try {
-    return window.sessionStorage
-  } catch {
-    return null
-  }
-}
 
 /** Presentational card; exported separately so it can be rendered per language in tests. */
 export function HolidayHoursCard({
@@ -81,24 +76,63 @@ export function HolidayHoursCard({
   )
 }
 
-export default function HolidayHoursNotice() {
+/** Small bottom-right icon that shows the notice again after it was closed. */
+export function HolidayHoursTrigger({ language, onClick }: { language: Language; onClick: () => void }) {
+  const label = holidayHours.reopen[language]
+  return (
+    <button type="button" onClick={onClick} className={seasonalTriggerClassName} aria-label={label} title={label}>
+      <CalendarClock className="h-5 w-5" aria-hidden="true" />
+    </button>
+  )
+}
+
+/**
+ * Notice state: opens by itself once per session (after a short delay, and only
+ * once `autoOpen` is true), then collapses into the small icon, which reopens it.
+ */
+export function useHolidayHoursNotice({ autoOpen = true }: { autoOpen?: boolean } = {}) {
   const [isOpen, setIsOpen] = useState(false)
-  const { language } = useLanguage()
-  const { menuOpen } = useContext(MenuContext)
+  const [isCollapsed, setIsCollapsed] = useState(false)
 
   useEffect(() => {
-    if (!shouldShowHolidayNotice(getSessionStorage())) return
+    if (!isHolidayNoticeActive()) return
+    if (wasHolidayNoticeDismissed(getSessionStorage())) {
+      setIsCollapsed(true)
+      return
+    }
+    if (!autoOpen) return
     const timer = setTimeout(() => setIsOpen(true), holidayHours.showDelayMs)
     return () => clearTimeout(timer)
-  }, [])
+  }, [autoOpen])
 
-  const handleDismiss = () => {
-    setIsOpen(false)
-    rememberHolidayNoticeDismissed(getSessionStorage())
+  return {
+    isOpen,
+    isTriggerVisible: isCollapsed && !isOpen,
+    open: () => setIsOpen(true),
+    dismiss: () => {
+      setIsOpen(false)
+      setIsCollapsed(true)
+      rememberHolidayNoticeDismissed(getSessionStorage())
+    },
   }
+}
+
+export default function HolidayHoursNotice() {
+  const { language } = useLanguage()
+  const { menuOpen } = useContext(MenuContext)
+  const notice = useHolidayHoursNotice()
 
   // Stay out of the way while the mobile menu overlay is open.
-  if (!isOpen || menuOpen) return null
+  if (menuOpen) return null
 
-  return <HolidayHoursCard language={language} onDismiss={handleDismiss} />
+  return (
+    <>
+      {notice.isOpen && <HolidayHoursCard language={language} onDismiss={notice.dismiss} />}
+      {notice.isTriggerVisible && (
+        <SeasonalTriggerStack>
+          <HolidayHoursTrigger language={language} onClick={notice.open} />
+        </SeasonalTriggerStack>
+      )}
+    </>
+  )
 }
