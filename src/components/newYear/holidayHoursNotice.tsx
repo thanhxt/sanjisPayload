@@ -7,6 +7,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { useLanguage } from '@/components/contexts/language-context'
 import { MenuContext } from '@/components/contexts/menu-context'
 import {
+  describeHolidayDay,
   holidayHours,
   rememberHolidayNoticeDismissed,
   shouldShowHolidayNotice,
@@ -52,7 +53,7 @@ export function HolidayHoursCard({
               <span
                 className={`${day.status === 'open' ? 'text-green-400' : 'text-red-400'} font-medium tracking-wide text-xs uppercase text-right`}
               >
-                {holidayHours.status[day.status][language]}
+                {describeHolidayDay(day, language)}
               </span>
             </div>
           ))}

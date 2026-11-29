@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import HolidayHoursNotice, { HolidayHoursCard } from '@/components/newYear/holidayHoursNotice'
 import { LanguageProvider } from '@/components/contexts/language-context'
 import {
+  describeHolidayDay,
   holidayHours,
   isHolidayNoticeActive,
   rememberHolidayNoticeDismissed,
@@ -81,12 +82,33 @@ describe('rememberHolidayNoticeDismissed', () => {
 })
 
 describe('holiday hours data', () => {
-  it('lists the closed and open holidays', () => {
+  it('lists the 2026 holiday hours', () => {
     expect(holidayHours.days).toEqual([
-      { label: '24.12. & 25.12.', status: 'closed' },
-      { label: '26.12.', status: 'open' },
+      { label: '24.12.', status: 'closed' },
+      { label: '25.12.', status: 'open', hours: '17:00 – 23:00' },
+      { label: '26.12.', status: 'open', hours: '17:00 – 23:00' },
       { label: '01.01.', status: 'closed' },
     ])
+  })
+})
+
+describe('describeHolidayDay', () => {
+  it('shows the opening hours for open days that have them', () => {
+    const day = { label: '25.12.', status: 'open', hours: '17:00 – 23:00' } as const
+    expect(describeHolidayDay(day, 'de')).toBe('17:00 – 23:00')
+    expect(describeHolidayDay(day, 'en')).toBe('17:00 – 23:00')
+  })
+
+  it('falls back to "open" for open days without hours', () => {
+    const day = { label: '26.12.', status: 'open' } as const
+    expect(describeHolidayDay(day, 'de')).toBe('Geöffnet')
+    expect(describeHolidayDay(day, 'en')).toBe('Open')
+  })
+
+  it('says closed for closed days, even if hours are set', () => {
+    const day = { label: '24.12.', status: 'closed', hours: '17:00 – 23:00' } as const
+    expect(describeHolidayDay(day, 'de')).toBe('Geschlossen')
+    expect(describeHolidayDay(day, 'en')).toBe('Closed')
   })
 })
 
@@ -95,9 +117,9 @@ describe('HolidayHoursCard', () => {
     const html = renderToStaticMarkup(<HolidayHoursCard language="de" onDismiss={() => {}} />)
 
     expect(html).toContain('Öffnungszeiten Feiertage')
-    expect(html).toContain('24.12. &amp; 25.12.')
+    expect(html).toContain('24.12.')
     expect(html).toContain('Geschlossen')
-    expect(html).toContain('Geöffnet')
+    expect(html).toContain('17:00 – 23:00')
     expect(html).toContain('Frohe Weihnachten &amp; Guten Rutsch!')
     expect(html).toContain('aria-label="Schließen"')
   })
@@ -107,7 +129,7 @@ describe('HolidayHoursCard', () => {
 
     expect(html).toContain('Holiday Opening Hours')
     expect(html).toContain('Closed')
-    expect(html).toContain('Open')
+    expect(html).toContain('17:00 – 23:00')
     expect(html).toContain('Merry Christmas &amp; Happy New Year!')
     expect(html).toContain('aria-label="Close"')
     expect(html).not.toContain('Geschlossen')
@@ -116,8 +138,12 @@ describe('HolidayHoursCard', () => {
   it('shows one row per holiday with the matching status', () => {
     const html = renderToStaticMarkup(<HolidayHoursCard language="de" onDismiss={() => {}} />)
 
+    for (const label of ['24.12.', '25.12.', '26.12.', '01.01.']) {
+      expect(html).toContain(`<span>${label}</span>`)
+    }
     expect(html.match(/Geschlossen/g)).toHaveLength(2)
-    expect(html.match(/Geöffnet/g)).toHaveLength(1)
+    expect(html.match(/17:00 – 23:00/g)).toHaveLength(2)
+    expect(html).not.toContain('Geöffnet')
   })
 
   it('links to the New Year\'s Eve page', () => {
