@@ -121,6 +121,9 @@ function DatenschutzDE() {
                     <li>Kartenansicht von Google Maps (Abschnitt 9)</li>
                 </List>
 
+                <H3>Statistik (nur mit Ihrer Einwilligung)</H3>
+                <P>Unsere Webanalyse mit Umami (Abschnitt 6) läuft nur, wenn Sie im Cookie-Banner der Kategorie „Statistik“ zustimmen (§ 25 Abs. 1 TDDDG; Art. 6 Abs. 1 lit. a DSGVO). Ohne Ihre Einwilligung wird das Umami-Skript nicht geladen.</P>
+
                 <H3>Einstellungen ändern und Einwilligung widerrufen</H3>
                 <P>Über das Cookie-Symbol unten links auf jeder Seite können Sie Ihre Auswahl jederzeit ändern und Ihre Einwilligung mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt davon unberührt. Außerdem können Sie Cookies und lokale Daten jederzeit in Ihrem Browser löschen.</P>
             </Section>
@@ -142,7 +145,7 @@ function DatenschutzDE() {
                 <P>Um zu verstehen, wie unsere Website genutzt wird, und sie zu verbessern, verwenden wir die Open-Source-Software <strong>Umami</strong>. Umami läuft auf unserem eigenen Server (umami.sanjiskitchen.de), es werden keine Daten an Dritte übermittelt. Umami setzt keine Cookies und legt keine Daten auf Ihrem Endgerät ab. Das Umami-Skript liest beim Laden aber Eigenschaften Ihres Browsers aus (z. B. Bildschirmgröße und Sprache) und prüft im lokalen Speicher, ob ein Opt-out-Eintrag (<Code>umami.disabled</Code>) gesetzt ist.</P>
                 <P>Erfasst werden die aufgerufenen Seiten, die Referrer-URL, Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Sprache, der ungefähre Standort (Land, Region und Stadt, aus der IP-Adresse abgeleitet), Messwerte zur Ladegeschwindigkeit der Seiten (Core Web Vitals) sowie einzelne Interaktionen, etwa ein Klick auf unsere Telefonnummer, ein Sprachwechsel oder ein Gutscheinkauf (mit Betrag und Währung, ohne Angaben zu Ihrer Person).</P>
                 <P>Ihre IP-Adresse wird nicht gespeichert. Besuche werden über einen regelmäßig wechselnden Hashwert zusammengefasst, der aus IP-Adresse, Browser-Kennung und einem geheimen Schlüssel gebildet wird. Die Daten sind damit pseudonymisiert. Wir führen sie nicht mit anderen Daten zusammen und versuchen nicht, Sie zu identifizieren.</P>
-                <P>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der statistischen Auswertung, um unser Angebot zu verbessern. Sie können dem jederzeit widersprechen (Abschnitt 13).</P>
+                <P>Umami wird nur geladen, wenn Sie im Cookie-Banner der Kategorie „Statistik“ zustimmen. Rechtsgrundlage ist Ihre Einwilligung (§ 25 Abs. 1 TDDDG; Art. 6 Abs. 1 lit. a DSGVO). Ohne Einwilligung wird das Skript nicht geladen und es werden keine Daten an Umami gesendet. Wenn Sie Ihre Einwilligung über das Cookie-Symbol unten links widerrufen, endet die Erfassung sofort, und solange keine Einwilligung vorliegt, wird nichts erfasst.</P>
             </Section>
 
             <Section title="7. Kontaktformular und E-Mail">
@@ -277,6 +280,9 @@ function PrivacyEN() {
                     <li>Google Maps map view (section 9)</li>
                 </List>
 
+                <H3>Statistics (only with your consent)</H3>
+                <P>Our web analytics with Umami (section 6) only run if you accept the “Statistics” category in the cookie banner (§ 25(1) TDDDG; Art. 6(1)(a) GDPR). Without your consent, the Umami script is not loaded.</P>
+
                 <H3>Changing your settings and withdrawing consent</H3>
                 <P>Use the cookie icon at the bottom left of every page to change your choice or withdraw your consent with effect for the future at any time. This does not affect the lawfulness of processing carried out before the withdrawal. You can also delete cookies and local data in your browser at any time.</P>
             </Section>
@@ -298,7 +304,7 @@ function PrivacyEN() {
                 <P>To understand how our website is used and to improve it, we use the open-source software <strong>Umami</strong>. Umami runs on our own server (umami.sanjiskitchen.de) and no data is shared with third parties. Umami does not set cookies and does not store any data on your device. When it loads, however, the Umami script reads properties of your browser (e.g. screen size and language) and checks local storage for an opt-out entry (<Code>umami.disabled</Code>).</P>
                 <P>It records the pages viewed, the referrer URL, browser, operating system, device type, screen size, language, approximate location (country, region and city, derived from the IP address), page loading-speed metrics (Core Web Vitals) and certain interactions, such as tapping our phone number, switching the language or buying a voucher (with amount and currency, but no details about you).</P>
                 <P>Your IP address is not stored. Visits are grouped using a regularly changing hash built from the IP address, the browser identifier and a secret key, so the data is pseudonymised. We do not combine it with other data and do not try to identify you.</P>
-                <P>The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is statistical analysis to improve our website. You can object at any time (section 13).</P>
+                <P>Umami is only loaded if you accept the “Statistics” category in the cookie banner. The legal basis is your consent (§ 25(1) TDDDG; Art. 6(1)(a) GDPR). Without consent, the script is not loaded and no data is sent to Umami. If you withdraw your consent via the cookie icon at the bottom left, collection stops immediately, and nothing is collected while consent is withdrawn.</P>
             </Section>
 
             <Section title="7. Contact form and email">
